@@ -11,14 +11,15 @@ alias ldd='otool -L'
 
 mac-gnu() {
   path-add "${HOMEBREW_PREFIX}/opt/coreutils/libexec/gnubin"
-  path-add "${HOMEBREW_PREFIX}/opt/gnu-tar/libexec/gnubin"
-  path-add "${HOMEBREW_PREFIX}/opt/grep/libexec/gnubin"
-  path-add "${HOMEBREW_PREFIX}/opt/gnu-sed/libexec/gnubin"
-  path-add "${HOMEBREW_PREFIX}/opt/gawk/libexec/gnubin"
-  path-add "${HOMEBREW_PREFIX}/opt/make/libexec/gnubin"
-  path-add "${HOMEBREW_PREFIX}/opt/findutils/libexec/gnubin"
-  path-add "${HOMEBREW_PREFIX}/opt/gnu-which/libexec/gnubin"
   path-add "${HOMEBREW_PREFIX}/opt/curl/bin"
+  path-add "${HOMEBREW_PREFIX}/opt/findutils/libexec/gnubin"
+  path-add "${HOMEBREW_PREFIX}/opt/gawk/libexec/gnubin"
+  path-add "${HOMEBREW_PREFIX}/opt/gnu-getopt/bin"
+  path-add "${HOMEBREW_PREFIX}/opt/gnu-sed/libexec/gnubin"
+  path-add "${HOMEBREW_PREFIX}/opt/gnu-tar/libexec/gnubin"
+  path-add "${HOMEBREW_PREFIX}/opt/gnu-which/libexec/gnubin"
+  path-add "${HOMEBREW_PREFIX}/opt/grep/libexec/gnubin"
+  path-add "${HOMEBREW_PREFIX}/opt/make/libexec/gnubin"
 }
 
 # alias ll='command ls -laG'
