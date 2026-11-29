@@ -2,6 +2,8 @@
 
 set -euo pipefail
 
-if [[ $(uname) == "Darwin" ]]; then
-  sudo xattr -r -d com.apple.quarantine "${@}"
+if [[ $(uname) != "Darwin" ]]; then
+  exit 0
 fi
+
+sudo xattr -r -d com.apple.quarantine "${@}"

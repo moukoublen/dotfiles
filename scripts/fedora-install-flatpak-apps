@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+sudo flatpak install flathub com.github.ADBeveridge.Raider
+sudo flatpak install flathub com.github.huluti.Curtail
+sudo flatpak install flathub com.spotify.Client
+sudo flatpak install flathub net.nokyan.Resources
+sudo flatpak install flathub org.freedesktop.Bustle
+sudo flatpak install flathub org.jellyfin.JellyfinDesktop
+sudo flatpak install flathub org.telegram.desktop
+sudo flatpak install flathub page.tesk.Refine

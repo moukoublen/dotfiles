@@ -63,7 +63,7 @@ __install_exec() {
   tar -xzf "${DOWNLOADED_FULL_PATH}" --directory "${TMP_DIR}"
 
   install -o "$(id -u)" -g "$(id -g)" -m '0755' "${TMP_DIR}"/docker-scout "${BIN_DIR}/docker-scout"
-  macos-xattr-quarantine "${BIN_DIR}"/docker-scout
+  mac-xattr-no-quarantine "${BIN_DIR}"/docker-scout
 }
 export -f __install_exec
 

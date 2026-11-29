@@ -61,7 +61,7 @@ ww() {
   done
 
   file_of="$(file "${full_path}")"
-  echo -e "\e[0;37mFile:\e[0m \e[0;36m${full_path}\e[0m \e[0;90m${file_of}\e[0m "
+  echo -e "\e[0;37mFile:\e[0m \e[0;36m${full_path}\e[0m \n      \e[0;90m${file_of}\e[0m\n"
 
   if [[ ${file_of} == *text* ]]; then
     ${cat_cmd} "${full_path}" 2>/dev/null || ${cat_cmd} --language=sh "${full_path}"

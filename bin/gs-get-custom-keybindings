@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# BASE_PATH="/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings"
+
+SCHEMA="org.gnome.settings-daemon.plugins.media-keys"
+KEY="custom-keybindings"
+
+paths="$(gsettings get "${SCHEMA}" "${KEY}")"
+echo "paths: ${paths}"
+
+if [ "${paths}" = "@as []" ]; then
+  echo "entries: []"
+  exit 0
+fi
+
+# Strip the GVariant array syntax down to bare paths
+paths=$(echo "${paths}" | tr -d "[]'" | tr ',' '\n' | sed 's/^ *//')
+
+echo "entries: "
+
+while IFS= read -r path; do
+  [ -z "${path}" ] && continue
+  child="${SCHEMA}.custom-keybinding:${path}"
+  name=$(gsettings get "${child}" name | tr -d "'")
+  bind=$(gsettings get "${child}" binding | tr -d "'")
+  cmd=$(gsettings get "${child}" command | tr -d "'")
+
+  echo "  - path: \"${path}\""
+  echo "    full: \"${child}\""
+  echo "    name: \"${name}\""
+  echo "    bind: \"${bind}\""
+  echo "    cmd: \"${cmd}\""
+  echo ""
+done <<<"${paths}"

@@ -55,7 +55,7 @@ __install_exec() {
   local BIN_DIR="${1}"
   local DOWNLOADED_FULL_PATH="${2}"
   install -o "$(id -u)" -g "$(id -g)" -m '0755' "${DOWNLOADED_FULL_PATH}" "${BIN_DIR}/docker-buildx"
-  macos-xattr-quarantine "${BIN_DIR}/docker-buildx"
+  mac-xattr-no-quarantine "${BIN_DIR}/docker-buildx"
 }
 export -f __install_exec
 
