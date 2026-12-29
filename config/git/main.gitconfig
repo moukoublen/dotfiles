@@ -1,5 +1,9 @@
 [init]
 	defaultBranch = main
+	defaultObjectFormat = sha256
+
+# git init --object-format=sha1
+# git rev-parse --show-object-format
 
 [commit]
 	gpgsign = true

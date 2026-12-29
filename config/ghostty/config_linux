@@ -5,6 +5,10 @@ gtk-tabs-location = top
 gtk-titlebar = true
 adw-toolbar-style = raised-border
 
+shell-integration = bash
+shell-integration-features = sudo,title,ssh-env,no-ssh-terminfo
+
+
 keybind = super+t=new_tab
 keybind = super+c=copy_to_clipboard
 keybind = super+k=reset
